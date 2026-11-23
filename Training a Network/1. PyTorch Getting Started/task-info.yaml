@@ -1,0 +1,27 @@
+type: edu
+files:
+  - name: .task.ipynb
+    visible: false
+    is_binary: true
+    learner_created: false
+  - name: task.ipynb
+    visible: true
+    is_binary: true
+    learner_created: false
+  - name: tests/test_task.py
+    visible: false
+    is_binary: true
+    learner_created: false
+  - name: xinputs.npz
+    visible: true
+    is_binary: true
+    learner_created: false
+  - name: yanswer.npz
+    visible: true
+    is_binary: true
+    learner_created: false
+status: Failed
+feedback:
+  message: Failure
+  time: "Wed, 11 Nov 2026 20:49:38 UTC"
+record: -1
