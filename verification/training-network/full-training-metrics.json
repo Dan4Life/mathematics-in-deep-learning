@@ -1,0 +1,10 @@
+{
+  "seed": 0,
+  "steps": 1000,
+  "initial_training_mse": 0.9429018311210874,
+  "final_training_mse": 0.010609585154758343,
+  "initial_validation_mse": 0.99387624716861,
+  "final_validation_mse": 0.006433129221888445,
+  "device": "cpu",
+  "dtype": "torch.float64"
+}

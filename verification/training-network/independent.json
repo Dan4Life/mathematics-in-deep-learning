@@ -1,0 +1,12 @@
+{
+  "checks": 50,
+  "passed": 50,
+  "max_gradient_error": 6.709410627081525e-08,
+  "methods": [
+    "central finite differences",
+    "PyTorch gradient comparison",
+    "shared-node and broadcast cases",
+    "whitening covariance",
+    "descent convergence"
+  ]
+}

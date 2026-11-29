@@ -1,0 +1,35 @@
+Start from the same linear regression setup: $X \in \mathbb{R}^{n \times d}$, $w \in \mathbb{R}^{d}$, and $y \in \mathbb{R}^{n}$.
+
+We want weights whose predictions $Xw$ minimize $\|Xw - y\|_2^2$.
+
+From the MSE gradient derivation, the gradient is:
+
+$$\nabla_w L(w) = \frac{2}{n}X^T(Xw - y)$$
+
+At an optimum of this convex quadratic loss, set the gradient equal to zero:
+
+$$\frac{2}{n}X^T(Xw - y) = 0$$
+
+Remove the nonzero scalar factor and distribute $X^T$:
+
+$$X^T Xw - X^T y = 0$$
+
+Rearrange the equation into the normal equations:
+
+$$X^T Xw = X^T y$$
+
+If the columns of $X$ are linearly independent, then $X^T X$ is invertible. Multiply both sides by $(X^T X)^{-1}$:
+
+$$w = (X^T X)^{-1}X^T y$$
+
+The matrix multiplying $y$ is called the left pseudo-inverse of $X$:
+
+$$X^+ = (X^T X)^{-1}X^T$$
+
+Therefore the least-squares solution can be written as:
+
+$$w = X^+y$$
+
+This formula projects the target vector onto the column space of $X$ and chooses weights that produce the closest reachable prediction.
+
+As one can see, $X^T X$ here is also quite important.

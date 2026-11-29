@@ -1,0 +1,33 @@
+Run from the course root using its Python environment:
+
+  .venv\Scripts\python.exe verification\verify_training_network.py
+  .venv\Scripts\python.exe verification\independent_training_checks.py
+  .venv\Scripts\python.exe verification\run_full_training.py
+
+On another machine, use python from an environment with the course dependencies
+and a working python3 Jupyter kernel. The recorded environment is in
+training-network/results.json. Different library versions may change seeded
+reference outputs. The course checker may download the task 6 dataset if its
+cache is missing.
+
+The first command copies the module and checker into a temporary directory,
+runs each task in its own process, and writes a fresh local check report.
+Use --tasks 8 9 to check selected tasks. It never submits to Academy.
+The second compares gradients with central finite differences and PyTorch,
+including shared-node and broadcasting cases. The third runs the completed
+network for 1,000 steps and saves metrics, a plot, and an executed experiment
+notebook. The ordinary task notebook retains the 10-step grading setting.
+
+Saved results:
+  training-network/results.json             All nine task results and hashes
+  training-network/independent.json         50 independent checks
+  training-network/full-training-metrics.json
+  training-network/full-training.png        Learning curve and predictions
+
+Each task.ipynb contains executed public-input cells and outputs. The three
+interactive exercises store answers in state.npz and a readable solution.txt.
+Study explanations and review questions in Training a Network/EXPLANATIONS.txt.
+
+Known template detail: task 9's reference consumes random numbers when it
+constructs two fallback layers, before replacing them with the real layers.
+The solution preserves this initialization so the exact seeded checks agree.

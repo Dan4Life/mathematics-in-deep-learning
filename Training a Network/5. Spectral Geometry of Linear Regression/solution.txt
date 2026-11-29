@@ -1,0 +1,4 @@
+Choose lambda_1 = lambda_2 = 1.0 (the angle is arbitrary).
+Then kappa = lambda_max / lambda_min = 1, its smallest possible value.
+The contours are circles and every eigendirection contracts by the same
+factor 0.54 per step under the learning rate used in this demonstration.

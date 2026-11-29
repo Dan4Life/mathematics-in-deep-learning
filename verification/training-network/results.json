@@ -1,0 +1,134 @@
+{
+  "date_local": "2026-11-30",
+  "timezone": "Asia/Nicosia",
+  "scope": "Training a Network only; local verification, no Academy submission",
+  "course_checks": 22341,
+  "passed_course_checks": 22341,
+  "independent_checks": {
+    "checks": 50,
+    "passed": 50,
+    "max_gradient_error": 6.709410627081525e-08,
+    "methods": [
+      "central finite differences",
+      "PyTorch gradient comparison",
+      "shared-node and broadcast cases",
+      "whitening covariance",
+      "descent convergence"
+    ]
+  },
+  "full_training": {
+    "seed": 0,
+    "steps": 1000,
+    "initial_training_mse": 0.9429018311210874,
+    "final_training_mse": 0.010609585154758343,
+    "initial_validation_mse": 0.99387624716861,
+    "final_validation_mse": 0.006433129221888445,
+    "device": "cpu",
+    "dtype": "torch.float64"
+  },
+  "tasks": [
+    {
+      "task": "1. PyTorch Getting Started",
+      "checked_at": "2026-11-29T23:11:40.452559+00:00",
+      "checks": 80,
+      "passed": 80,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 24.95,
+      "answer_sha256": "eff3f5c6b6ad1827f433568c20c75fa60064e21718785b685c2ec5553c1d44f7"
+    },
+    {
+      "task": "2. Gradient Descent Practice",
+      "checked_at": "2026-11-29T23:12:08.069504+00:00",
+      "checks": 8006,
+      "passed": 8006,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 47.25,
+      "answer_sha256": "bbd7322c5fe3b0e81da42a0b5f04778c1c12340babe2c6beeb6fe967b0abfe85"
+    },
+    {
+      "task": "3. MSE Gradient for Linear Regression",
+      "checked_at": "2026-11-29T23:12:58.088187+00:00",
+      "checks": 1,
+      "passed": 1,
+      "failures": [],
+      "ok": true,
+      "elapsed_seconds": 1.05,
+      "answer_sha256": "4f108577dd2be2befbacb86ed62f2a4d6714ff53ba35dc5656b38d69f35e283c"
+    },
+    {
+      "task": "4. Pseudo-inverse Matrix Derivation",
+      "checked_at": "2026-11-29T23:13:02.058627+00:00",
+      "checks": 1,
+      "passed": 1,
+      "failures": [],
+      "ok": true,
+      "elapsed_seconds": 0.93,
+      "answer_sha256": "2b5e341c666d400d69c4ee59b16d836a33f1ca59331961b5aa7a4ee5a13cd872"
+    },
+    {
+      "task": "5. Spectral Geometry of Linear Regression",
+      "checked_at": "2026-11-29T23:13:05.755891+00:00",
+      "checks": 1,
+      "passed": 1,
+      "failures": [],
+      "ok": true,
+      "elapsed_seconds": 1.35,
+      "answer_sha256": "caa12e933a6e7c1e63e52684d835c822e21e47f51741cdbc8f43a4a67b0f13ae"
+    },
+    {
+      "task": "6. Careful Analysis of Linear Regression",
+      "checked_at": "2026-11-29T23:13:10.049607+00:00",
+      "checks": 46,
+      "passed": 46,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 34.95,
+      "answer_sha256": "87bc64f94ae9f46101e18b9fa45c635aa1b97e51152076eeaa819f23065fb783"
+    },
+    {
+      "task": "7. Understanding Backpropagation",
+      "checked_at": "2026-11-29T23:13:47.910897+00:00",
+      "checks": 10400,
+      "passed": 10400,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 27.61,
+      "answer_sha256": "884e15a01a1ce68cccba8bdc2a2086453e4e78333fbc613120fde7d6fe031f64"
+    },
+    {
+      "task": "8. Coding Backpropagation",
+      "checked_at": "2026-11-29T23:14:18.333182+00:00",
+      "checks": 3600,
+      "passed": 3600,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 26.96,
+      "answer_sha256": "9b9b878a8036544f4009d4b715e55f2feb099ae2ffcd20f742aedc53420f543c"
+    },
+    {
+      "task": "9. Training a Simple Network",
+      "checked_at": "2026-11-29T23:16:57.202722+00:00",
+      "checks": 206,
+      "passed": 206,
+      "failures": [],
+      "executed_notebook": true,
+      "ok": true,
+      "elapsed_seconds": 39.22,
+      "answer_sha256": "f4d6edd452770250d53002e670aa06c34da7aa4485b91665133b2dc439c53696"
+    }
+  ],
+  "environment": {
+    "python": "3.14.5",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "platform": "Windows"
+  },
+  "note": "Notebook line endings normalized to LF after execution; code and outputs unchanged. Academy automatically registered the three new interactive answer files and solution texts; task statuses unchanged."
+}

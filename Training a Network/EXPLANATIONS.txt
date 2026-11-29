@@ -1,0 +1,132 @@
+Training a Network — solution notes
+
+1. PyTorch Getting Started
+Create tensors with zeros/ones/arange/randn. Indexing a row uses x[i], a
+column x[:, j], and a scalar x[i, j]. Multiplication * is elementwise;
+@ is matrix multiplication. Combine tensor masks with &, | and parentheses.
+Assignment y = x aliases the same object. clone() copies its storage.
+from_numpy shares storage with the ndarray. The default torch.std uses a
+sample correction (N - 1); the dtype of a tensor determines its precision.
+Check your understanding: why can changing y = x change x, but changing
+y = x.clone() does not? What shapes enter and leave x.T @ y here?
+
+2. Gradient Descent Practice
+For L = x + y, both gradients are 1. For f(X) = 10 sum(X_ij^2), the
+gradient is 20X. Each iteration computes a fresh loss, backpropagates,
+updates the variable in the negative-gradient direction, and clears its
+gradient. PyTorch accumulates gradients, so failing to clear them changes
+the algorithm. The manual update uses torch.no_grad() to preserve a leaf
+tensor without recording the parameter update as part of the graph.
+SGD uses lr=0.001; AdamW uses lr=1 as specified. AdamW includes its default
+weight decay. The supplied optimizer-history cells record weights AFTER
+the update but the loss evaluated BEFORE it.
+Check: why is loss.backward() followed by optimizer.step(), rather than
+the other way round? What happens if the learning rate is too large?
+
+3. MSE Gradient for Linear Regression
+L(w) = (Xw-y)^T(Xw-y)/n.
+Expand to (w^T X^T Xw - 2w^T X^T y + y^T y)/n.
+Because X^T X is symmetric, differentiating gives
+grad L = 2 X^T(Xw-y)/n. The result has d entries, one per parameter.
+The residual has n entries; multiplying by X^T adds the contributions
+from all training samples to each weight's gradient.
+Check: explain the factor 2 and the division by n without memorizing them.
+
+4. Pseudo-inverse Matrix Derivation
+Setting the gradient to zero yields X^T Xw = X^T y. When X has full
+column rank, w = (X^T X)^(-1)X^T y. The corresponding fitted vector is
+the orthogonal projection of y onto the column space of X.
+If X is rank deficient, that inverse does not exist. The Moore-Penrose
+pseudoinverse X+ still supplies the minimum-norm least-squares solution.
+In practical code, QR/SVD-based least squares avoids explicitly inverting
+the Gram matrix. Forming X^T X squares the 2-norm condition number of a
+full-column-rank X, which makes numerical errors worse.
+Check: can an overdetermined system have a least-squares solution even
+when Xw = y has no exact solution? Why can a singular system have many fits?
+
+5. Spectral Geometry of Linear Regression
+Saved sliders: lambda_1 = lambda_2 = 1; angle = 35 degrees.
+For positive eigenvalues, kappa = lambda_max/lambda_min >= 1. Equality
+gives circular contours and equally fast convergence in every direction.
+For this demo, eta = 0.46/(2 lambda_max), and the error component in
+direction i is multiplied by 1 - 2 eta lambda_i per step. Equal eigenvalues
+make both factors 0.54. Rotation changes the axes but not these factors.
+Small nonzero singular values amplify noise in a pseudoinverse; exactly
+zero singular values are discarded, rather than divided by zero.
+Check: why is the ratio more relevant than the absolute eigenvalues when
+the demo rescales the learning rate using lambda_max?
+
+6. Careful Analysis of Linear Regression
+Prepend a ones column to represent the bias. Predictions are X_one @ w;
+MSE is the mean squared residual. The exercise explicitly uses the normal
+equations in the input precision, so its implementation computes the
+inverse of the Gram matrix, illustrating its numerical fragility.
+Gradient descent saves the initial point and every subsequent update.
+Whitening centers X, forms C = X_centered.T @ X_centered/n, diagonalizes
+C = Q diag(lambda) Q.T, and uses Q diag(1/sqrt(lambda+1e-6)) Q.T.
+The transformed covariance is approximately identity. Normalization is
+cheaper: subtract column means and divide by std+1e-3. It fixes scale but
+does not generally remove correlations.
+The notebook deliberately studies training-set geometry. In a predictive
+pipeline, fit means/scales/whitening only on training data, then reuse
+them unchanged for validation and test data.
+Check: why does a narrow quadratic valley force slow gradient descent?
+How is whitening different from normalizing each column separately?
+
+7. Understanding Backpropagation
+Let a=x1+b1, b=x2+b2, s=sigmoid(a), t=sigmoid(b), u=tanh(b).
+The graph computes y = c1*a*t + c2*s*u.
+Its derivatives are:
+  dy/dc1 = a*t
+  dy/dc2 = s*u
+  dy/db1 = c1*t + c2*u*s*(1-s)
+  dy/db2 = c1*a*t*(1-t) + c2*s*(1-u^2)
+The x1 and x2 derivatives equal the corresponding b1 and b2 derivatives.
+Each result multiplies local derivatives along a path, then adds all
+paths from that input to y. The notebook also returns each requested
+intermediate value and dictionary of local derivatives.
+Check: identify the two paths contributing to dy/db2 in the diagram.
+
+8. Coding Backpropagation
+Each operation remembers its parents and how to differentiate with
+respect to them. Every edge increments its parent's dependent count.
+The reverse sweep collects all contributions before propagating their
+SUM, which is essential for shared intermediate results such as a*a+a.
+For A@B with output gradient G: dA=G@B.T and dB=A.T@G. Broadcasting in
+elementwise operations requires summing gradients over duplicated axes.
+The network computes sigmoid(W2@sigmoid(W1@x+b1)+b2) and differentiates
+the SUM OF SQUARES of its outputs, not just their sum.
+This exercise's engine is intended for one reverse sweep over a connected
+graph; it is not a general PyTorch replacement. Matrix multiplication
+supports the 2-D matrices/column vectors used in this course. A new graph
+should be built for another sweep, and unused branches are not pruned.
+Note: the prompt's suggestion to set the new sum node's dependent count
+to 2 confuses parents with dependents. We increment the input nodes'
+counts instead; a fresh output node starts with no dependents.
+Check: why does passing only the last arriving gradient produce incorrect
+results at a shared node? Derive the two matrix-product gradient shapes.
+
+9. Training a Simple Network
+Architecture: Linear(1,20) -> Sigmoid -> Linear(20,1).
+The loss is mean((prediction-target)^2). AdamW receives all registered
+parameters with lr=0.1. A training step is zero_grad, forward, loss,
+loss.backward, optimizer.step. Backward is called on the scalar loss,
+not directly on the Module (one sentence in the prompt is imprecise).
+The starter's two fallback Linear(1,1) layers are deliberately initialized
+before replacing them with the real network: the course reference does
+this too, and its exact prediction checks depend on those random draws.
+This is a template compatibility detail, not part of the architecture.
+The saved task notebook uses the required 10-step grading configuration.
+Set IS_UNITTEST=False for the full 1,000-step experiment. The recorded
+CPU float64 run at seed 0 has validation MSE about 0.00643, down from
+0.99388 before training. Its loss curve and predictions are saved under
+verification/training-network/.
+Check: why must zero_grad be inside the loop? Why do we compare against
+clean validation targets rather than only the noisy training samples?
+
+Verification and authorship
+Solutions were prepared with AI assistance and checked by execution.
+The original course checker and reference implementations were not edited.
+Local checks do not constitute an Academy submission, and passing tests
+does not establish the student's understanding. Use the questions above
+to rehearse explaining the code and derivations in your own words.
