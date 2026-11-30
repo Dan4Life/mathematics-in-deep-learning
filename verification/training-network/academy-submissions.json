@@ -1,0 +1,109 @@
+{
+  "course_id": 33838,
+  "course_version": 20,
+  "verified_date": "2026-11-30",
+  "method": "Academy Check action produced Solved. Server receipt was verified using a successful submission response or the freshly loaded My submissions history.",
+  "confirmed_submissions": 9,
+  "unconfirmed_submissions": [],
+  "tasks": [
+    {
+      "number": 1,
+      "task": "Training a Network/1. PyTorch Getting Started",
+      "remote_task_id": 2000000103,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/1. PyTorch Getting Started/task.ipynb",
+      "answer_sha256": "eff3f5c6b6ad1827f433568c20c75fa60064e21718785b685c2ec5553c1d44f7"
+    },
+    {
+      "number": 2,
+      "task": "Training a Network/2. Gradient Descent Practice",
+      "remote_task_id": 2000000104,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": null,
+      "server_history_verified": true,
+      "answer_file": "Training a Network/2. Gradient Descent Practice/task.ipynb",
+      "answer_sha256": "bbd7322c5fe3b0e81da42a0b5f04778c1c12340babe2c6beeb6fe967b0abfe85"
+    },
+    {
+      "number": 3,
+      "task": "Training a Network/3. MSE Gradient for Linear Regression",
+      "remote_task_id": 2000000010,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/3. MSE Gradient for Linear Regression/state.npz",
+      "answer_sha256": "4f108577dd2be2befbacb86ed62f2a4d6714ff53ba35dc5656b38d69f35e283c"
+    },
+    {
+      "number": 4,
+      "task": "Training a Network/4. Pseudo-inverse Matrix Derivation",
+      "remote_task_id": 2000000011,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/4. Pseudo-inverse Matrix Derivation/state.npz",
+      "answer_sha256": "2b5e341c666d400d69c4ee59b16d836a33f1ca59331961b5aa7a4ee5a13cd872"
+    },
+    {
+      "number": 5,
+      "task": "Training a Network/5. Spectral Geometry of Linear Regression",
+      "remote_task_id": 2000000106,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/5. Spectral Geometry of Linear Regression/state.npz",
+      "answer_sha256": "caa12e933a6e7c1e63e52684d835c822e21e47f51741cdbc8f43a4a67b0f13ae"
+    },
+    {
+      "number": 6,
+      "task": "Training a Network/6. Careful Analysis of Linear Regression",
+      "remote_task_id": 2000000113,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/6. Careful Analysis of Linear Regression/task.ipynb",
+      "answer_sha256": "87bc64f94ae9f46101e18b9fa45c635aa1b97e51152076eeaa819f23065fb783"
+    },
+    {
+      "number": 7,
+      "task": "Training a Network/7. Understanding Backpropagation",
+      "remote_task_id": 2000000112,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": null,
+      "server_history_verified": true,
+      "answer_file": "Training a Network/7. Understanding Backpropagation/task.ipynb",
+      "answer_sha256": "884e15a01a1ce68cccba8bdc2a2086453e4e78333fbc613120fde7d6fe031f64"
+    },
+    {
+      "number": 8,
+      "task": "Training a Network/8. Coding Backpropagation",
+      "remote_task_id": 2000000114,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": null,
+      "server_history_verified": true,
+      "answer_file": "Training a Network/8. Coding Backpropagation/task.ipynb",
+      "answer_sha256": "9b9b878a8036544f4009d4b715e55f2feb099ae2ffcd20f742aedc53420f543c"
+    },
+    {
+      "number": 9,
+      "task": "Training a Network/9. Training a Simple Network",
+      "remote_task_id": 2000000105,
+      "academy_status": "Solved",
+      "server_receipt_confirmed": true,
+      "submission_http_status": 200,
+      "server_history_verified": false,
+      "answer_file": "Training a Network/9. Training a Simple Network/task.ipynb",
+      "answer_sha256": "f4d6edd452770250d53002e670aa06c34da7aa4485b91665133b2dc439c53696"
+    }
+  ]
+}

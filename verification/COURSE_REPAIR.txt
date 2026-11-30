@@ -1,0 +1,38 @@
+Academy course recovery — 30 November 2026
+
+The original project was on course version 19. Academy refused to upload the
+new Training a Network solutions because the course had been updated remotely.
+Its in-place updater failed with ConcurrentModificationException while saving
+task file metadata. Verified copies and Git backups protected the answers.
+
+Recovery used Academy's Open Course from Disk action to import the official
+version 20 archive into a separate project. The official course files and
+author-content cache were then transferred to the original project, preserving
+its Git repository, Python environment, saved answers and prior task results.
+The update includes new author-provided tasks and shared code outside Training
+a Network; no new solutions were prepared or submitted for those modules.
+
+IntelliJ initially reused stale version 19 metadata. A full restart, resolution
+of 81 file-cache conflicts against the verified files, and a subsequent restart
+made Academy load version 20. All nine Training a Network tasks subsequently
+passed through Academy. Receipt was confirmed using successful upload responses
+or the refreshed My submissions history; some upload responses timed out even
+though the server saved the submission.
+The course checkers were not weakened or manually bypassed. Hidden test launcher
+files cleared by Academy were restored byte-for-byte from the official v20 cache
+when IntelliJ could not discover a test configuration. No result statuses were
+forged.
+
+Official archive SHA256:
+a0b31a56f17dcb00cef3849a12404ea6910327aab9e52be82dfc6dc9d373c4b3
+
+This records a successful recovery, not a permanent fix to the Academy plugin.
+Keep an external Git bundle and a remote backup before future course updates.
+
+Final upload status: 9/9 submissions confirmed on the server.
+
+If Academy clears a test launcher and reports No tests have run again, run
+python verification/restore_academy_launchers.py from the course environment,
+allow IntelliJ to refresh, and use Check again. The helper restores only empty
+launchers and preserves unexpected nonempty files. Its launcher matches all
+nine official v20 launchers byte-for-byte.
