@@ -1,77 +1,19 @@
-Mathematics in Deep Learning — homework progress, 30 November 2026
-Repository: https://github.com/Dan4Life/mathematics-in-deep-learning
-Visibility: public.
-
-Academy: 28 tasks marked Solved in the saved course metadata.
-9/9 submissions confirmed on the server.
-Training a Network: 9/9 implemented and passed through Academy Check.
-Solution scope: Training a Network only. Course infrastructure was updated to the
-official version 20 to repair Academy submission failures.
+https://github.com/Dan4Life/mathematics-in-deep-learning
 
 Mathematics in Deep Learning/
-  Calculus/ [8/8 Academy Solved]
-    1. Derivatives and Finite Differences/ [Academy Solved]
-    2. Derivatives Table/ [Academy Solved]
-    3. Deriving Derivatives lvl 1/ [Academy Solved]
-    4. Deriving Derivatives lvl 2/ [Academy Solved]
-    5. Deriving Derivatives lvl 3/ [Academy Solved]
-    6. Deriving Derivatives lvl 4/ [Academy Solved]
-    7. Derivatives Practice/ [Academy Solved]
-    11. Gradient Descent Practice/ [Academy Solved]
-  Linear Algebra/ [5/5 Academy Solved]
-    1. Matrices Manual Exercise/ [Academy Solved]
-    2. Matrix Product Quiz/ [Academy Solved]
-    3. Matrix Product Optimal Order/ [Academy Solved]
-    4. Matrix Product/ [Academy Solved]
-    5. Some Interesting Linear Transforms/ [Academy Solved]
-  Probability/ [6/6 Academy Solved]
-    1. Linearity of Expectation/ [Academy Solved]
-    2. Variance of Sum/ [Academy Solved]
-    3. Random Variables and Covariance/ [Academy Solved]
-    4. Discrete Probability Practice/ [Academy Solved]
-    5. Maximal Likelihood of Normal Distribution/ [Academy Solved]
-    6. Maximal Likelihood of Multivariate Normal Distribution/ [Academy Solved]
-  Training a Network/ [9/9 Academy Solved; 9/9 uploads confirmed]
-    1. PyTorch Getting Started/ [Academy Solved; local PASS: 80/80 checks]
-    2. Gradient Descent Practice/ [Academy Solved; local PASS: 8006/8006 checks]
-    3. MSE Gradient for Linear Regression/ [Academy Solved; local PASS: 1/1 checks]
-    4. Pseudo-inverse Matrix Derivation/ [Academy Solved; local PASS: 1/1 checks]
-    5. Spectral Geometry of Linear Regression/ [Academy Solved; local PASS: 1/1 checks]
-    6. Careful Analysis of Linear Regression/ [Academy Solved; local PASS: 46/46 checks]
-    7. Understanding Backpropagation/ [Academy Solved; local PASS: 10400/10400 checks]
-    8. Coding Backpropagation/ [Academy Solved; local PASS: 3600/3600 checks]
-    9. Training a Simple Network/ [Academy Solved; local PASS: 206/206 checks]
-  Fully Connected NNs/ [0/6 Academy Solved]
-    1. Shallow Feedforward NNs/ [Academy Unchecked]
-    2. Autoencoder/ [Academy Unchecked]
-    3. Adversarial Networks/ [Academy Unchecked]
-    4. Word2Vec/ [Academy Unchecked]
-    5. Movie Recommendation Ranking/ [Academy Unchecked]
-    6. Tiny NeRF Practice/ [Academy Unchecked]
-  Optimizers/ [0/1 Academy Solved]
-    1. Comparing Optimizers/ [Academy Unchecked]
-  Deep Fully Connected NNs/ [0/5 Academy Solved]
-    1. Deep Networks, Batchnorm and Residual Blocks/ [Academy Unchecked]
-    2. Initialization/ [Academy Unchecked]
-    3. Dropout/ [Academy Unchecked]
-    4. Feature and Label Normalization/ [Academy Unchecked]
-    5. Variational Neurons/ [Academy Unchecked]
-  source/ [shared course code; official v20 update]
-  verification/ [check scripts, results and learning curve]
-
-Evidence for Training a Network:
-  22,341/22,341 checks passed using the original course checker.
-  50/50 independent checks passed (finite differences, PyTorch and geometry).
-  Full training: 1000 steps; clean validation MSE 0.993876 -> 0.006433.
-  Six executed task notebooks; three saved interactive answers.
-  Derivations and review questions: Training a Network/EXPLANATIONS.txt.
-
-Solutions were prepared with AI assistance. Local test results establish
-execution correctness on the checked cases, not individual understanding.
-All nine Training a Network tasks passed through the Academy UI. Server receipt
-was verified separately by successful upload responses or the refreshed My
-submissions history; any unconfirmed uploads are listed above. Task results were
-produced by Academy. Previously saved results in the other modules were preserved;
-they were not resubmitted in this run.
-See verification/training-network/academy-submissions.json.
-Recovery details: verification/COURSE_REPAIR.txt.
+  Calculus/ [8/8 solved]
+  Linear Algebra/ [5/5 solved]
+  Probability/ [6/6 solved]
+  Training a Network/ [9/9 solved; all submitted]
+    1. PyTorch Getting Started [solved]
+    2. Gradient Descent Practice [solved]
+    3. MSE Gradient for Linear Regression [solved]
+    4. Pseudo-inverse Matrix Derivation [solved]
+    5. Spectral Geometry of Linear Regression [solved]
+    6. Careful Analysis of Linear Regression [solved]
+    7. Understanding Backpropagation [solved]
+    8. Coding Backpropagation [solved]
+    9. Training a Simple Network [solved]
+  Fully Connected NNs/ [0/6 solved]
+  Optimizers/ [0/1 solved]
+  Deep Fully Connected NNs/ [0/5 solved]
